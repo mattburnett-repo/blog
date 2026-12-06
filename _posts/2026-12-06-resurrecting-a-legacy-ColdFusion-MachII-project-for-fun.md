@@ -2,7 +2,7 @@
 
 I recently opened a project that hadn’t been touched in years: a ColdFusion metadata application (META) built as a proof of concept around 2007–2008.
 
-This project was built as a proof-of-concept for an ISO/IEC 11179 (Information technology — Metadata registries (MDR)) compliant software.
+This project was built as a proof-of-concept for an ISO/IEC 11179 (Information technology — Metadata registries (MDR)) compliant software, for the Nuclear Regulatory Commission.
 
 It wasn’t abandoned trash — it was a complete, intentional system. Mach-II for request flow. ColdSpring for dependency wiring. Illudium-generated model layers. SQL Server DDL and seed data still sitting next to the app. Even the old developer working notes were in the tree.
 
