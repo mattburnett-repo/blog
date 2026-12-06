@@ -4,6 +4,8 @@ I recently opened a project that hadn’t been touched in years: a ColdFusion me
 
 This project was built as a proof-of-concept for an ISO/IEC 11179 (Information technology — Metadata registries (MDR)) compliant software, for the Nuclear Regulatory Commission.
 
+Repo is [here](https://github.com/mattburnett-repo/NRC-META).
+
 It wasn’t abandoned trash — it was a complete, intentional system. Mach-II for request flow. ColdSpring for dependency wiring. Illudium-generated model layers. SQL Server DDL and seed data still sitting next to the app. Even the old developer working notes were in the tree.
 
 What it *didn’t* have was a usable history. It came from a Subversion working copy whose server is long gone. No dump. No remote. Just a frozen snapshot and a lot of `.svn` folders.
