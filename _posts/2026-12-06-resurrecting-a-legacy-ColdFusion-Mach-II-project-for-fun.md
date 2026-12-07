@@ -1,0 +1,28 @@
+# Reviving a 2008 ColdFusion App: What Legacy Code Still Teaches Us
+
+I recently opened a project that hadn’t been touched in years: a ColdFusion metadata application (META) built as a proof of concept around 2007–2008.
+
+This project was built as a proof-of-concept for an ISO/IEC 11179 (Information technology — Metadata registries (MDR)) compliant software, for the Nuclear Regulatory Commission.
+
+Repo is [here](https://github.com/mattburnett-repo/NRC-META).
+
+It wasn’t abandoned trash — it was a complete, intentional system. Mach-II for request flow. ColdSpring for dependency wiring. Illudium-generated model layers. SQL Server DDL and seed data still sitting next to the app. Even the old developer working notes were in the tree.
+
+What it *didn’t* have was a usable history. It came from a Subversion working copy whose server is long gone. No dump. No remote. Just a frozen snapshot and a lot of `.svn` folders.
+
+So the first useful move wasn’t “make it run.” It was: **put a clean baseline under Git**, ignore the dead VCS metadata, and treat the checkout as the source of truth going forward.
+
+That framing matters. With legacy systems, people often jump straight to rewrites or “can we Dockerize this by Friday?” The better first questions are usually:
+
+- What stack is actually here?
+- What dependencies are hard (database, mappings, frameworks)?
+- What history is recoverable — and what isn’t?
+- What’s the smallest honest next step?
+
+In this case, getting it under modern source control was that step. After that comes the real archaeology: ColdFusion runtime, SQL Server, path fixes, and whether a nearly 20-year-old Mach-II app will still stand up.
+
+The app still expects ordinary Microsoft SQL Server — same product family it was written against. What’s different is *how* we stand that database up for local work: a durable Docker Compose service with a named volume, started when needed and stopped when not. To META, it’s just another SQL Server instance behind a datasource. Docker wasn’t part of the toolkit when this POC was built; bolting it on now is modern scaffolding around an unchanged dependency, not a redesign of the application.
+
+I’m documenting the revival as I go — not because every old app should be resurrected, but because **reading and recovering legacy systems is a skill**. It forces clarity about architecture, risk, and what “done” means before you change anything.
+
+If you’ve ever inherited a folder that “used to run on someone’s laptop,” you know the feeling.
